@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Man Eating Ice Cream</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .title {
+            color: white;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        .scene {
+            position: relative;
+            width: 400px;
+            height: 500px;
+        }
+
+        /* Man's head */
+        .head {
+            position: absolute;
+            width: 150px;
+            height: 180px;
+            background: #fdbcb4;
+            border-radius: 50% 50% 45% 45%;
+            top: 50px;
+            left: 125px;
+            z-index: 2;
+        }
+
+        /* Hair */
+        .hair {
+            position: absolute;
+            width: 160px;
+            height: 90px;
+            background: #3d2817;
+            border-radius: 50% 50% 0 0;
+            top: 40px;
+            left: 120px;
+            z-index: 3;
+        }
+
+        /* Eyes */
+        .eyes {
+            position: absolute;
+            top: 110px;
+            left: 145px;
+            display: flex;
+            gap: 40px;
+            z-index: 4;
+        }
+
+        .eye {
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .pupil {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #333;
+            border-radius: 50%;
+            top: 5px;
+            left: 5px;
+            animation: lookAtIceCream 3s ease-in-out infinite;
+        }
+
+        @keyframes lookAtIceCream {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-3px, 5px); }
+        }
+
+        /* Nose */
+        .nose {
+            position: absolute;
+            width: 15px;
+            height: 25px;
+            background: #f5a89a;
+            border-radius: 0 0 50% 50%;
+            top: 130px;
+            left: 185px;
+            z-index: 4;
+        }
+
+        /* Mouth */
+        .mouth {
+            position: absolute;
+            width: 40px;
+            height: 20px;
+            border: 3px solid #d4756e;
+            border-top: none;
+            border-radius: 0 0 50% 50%;
+            top: 165px;
+            left: 173px;
+            z-index: 4;
+            animation: mouthChew 2s ease-in-out infinite;
+        }
+
+        @keyframes mouthChew {
+            0%, 100% { height: 20px; }
+            50% { height: 10px; }
+        }
+
+        /* Body */
+        .body {
+            position: absolute;
+            width: 180px;
+            height: 200px;
+            background: #4a90e2;
+            border-radius: 20px 20px 0 0;
+            top: 220px;
+            left: 110px;
+            z-index: 1;
+        }
+
+        /* Arm */
+        .arm {
+            position: absolute;
+            width: 80px;
+            height: 25px;
+            background: #fdbcb4;
+            border-radius: 20px;
+            top: 260px;
+            left: 100px;
+            transform-origin: right center;
+            animation: armMove 2s ease-in-out infinite;
+            z-index: 3;
+        }
+
+        @keyframes armMove {
+            0%, 100% { transform: rotate(-45deg); }
+            50% { transform: rotate(-35deg); }
+        }
+
+        /* Hand */
+        .hand {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            background: #fdbcb4;
+            border-radius: 50%;
+            top: 248px;
+            left: 70px;
+            z-index: 4;
+            animation: handMove 2s ease-in-out infinite;
+        }
+
+        @keyframes handMove {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-5px, -10px); }
+        }
+
+        /* Ice cream cone */
+        .cone {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+            border-top: 90px solid #d2691e;
+            top: 210px;
+            left: 65px;
+            z-index: 5;
+            animation: coneMove 2s ease-in-out infinite;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .cone::before {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 80px;
+            background: repeating-linear-gradient(
+                45deg,
+                #cd853f,
+                #cd853f 5px,
+                #d2691e 5px,
+                #d2691e 10px
+            );
+            top: -85px;
+            left: -25px;
+            clip-path: polygon(50% 100%, 0% 0%, 100% 0%);
+        }
+
+        @keyframes coneMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-5px, -10px) rotate(-5deg); }
+        }
+
+        /* Ice cream scoops */
+        .scoop {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 6;
+            animation: scoopMove 2s ease-in-out infinite;
+            filter: drop-shadow(2px 2px 6px rgba(0,0,0,0.2));
+        }
+
+        .scoop1 {
+            width: 70px;
+            height: 70px;
+            background: #ffb6c1;
+            top: 150px;
+            left: 60px;
+        }
+
+        .scoop2 {
+            width: 65px;
+            height: 65px;
+            background: #98d8c8;
+            top: 130px;
+            left: 65px;
+        }
+
+        .scoop3 {
+            width: 60px;
+            height: 60px;
+            background: #f7dc6f;
+            top: 115px;
+            left: 70px;
+        }
+
+        @keyframes scoopMove {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-5px, -10px); }
+        }
+
+        /* Drips */
+        .drip {
+            position: absolute;
+            width: 8px;
+            height: 20px;
+            background: #ffb6c1;
+            border-radius: 0 0 50% 50%;
+            z-index: 5;
+            animation: drip 3s ease-in-out infinite;
+        }
+
+        .drip1 {
+            top: 210px;
+            left: 80px;
+            animation-delay: 0s;
+        }
+
+        .drip2 {
+            top: 205px;
+            left: 110px;
+            background: #98d8c8;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes drip {
+            0%, 100% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(15px); opacity: 0.5; }
+        }
+
+        /* Decorative elements */
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .cloud1 {
+            width: 100px;
+            height: 40px;
+            top: 50px;
+            left: 50px;
+        }
+
+        .cloud2 {
+            width: 80px;
+            height: 35px;
+            top: 100px;
+            right: 50px;
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Message */
+        .message {
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-top: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">🍦 Ice Cream Time! 🍦</h1>
+
+        <div class="scene">
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+
+            <!-- Ice cream with cone -->
+            <div class="scoop scoop3"></div>
+            <div class="scoop scoop2"></div>
+            <div class="scoop scoop1"></div>
+            <div class="cone"></div>
+            <div class="drip drip1"></div>
+            <div class="drip drip2"></div>
+
+            <!-- Man -->
+            <div class="hair"></div>
+            <div class="head"></div>
+            <div class="eyes">
+                <div class="eye">
+                    <div class="pupil"></div>
+                </div>
+                <div class="eye">
+                    <div class="pupil"></div>
+                </div>
+            </div>
+            <div class="nose"></div>
+            <div class="mouth"></div>
+            <div class="body"></div>
+            <div class="arm"></div>
+            <div class="hand"></div>
+        </div>
+
+        <p class="message">Enjoying a delicious treat!</p>
+    </div>
+</body>
+</html>
